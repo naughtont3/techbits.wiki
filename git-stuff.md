@@ -116,3 +116,42 @@ Git Related Stuff
                only manually identifable by commit message or close 
                inspection of changeset.  (Changes are different git commits!)
 
+ - Rebasing a pull-request
+
+    ```
+     git checkout pr/my-bugfix-branch
+     git rebase -i origin/master
+       # Now our 'bugfix' branch has been updated (interactively) to
+       # be updated with latest master
+    ```
+
+ - Rebasing during pull (Fast-Forward a branch)
+
+    ```
+      # Pull but fast-forward our branch's changes to tip of new changes
+     git pull --rebase
+    ```
+
+ - Make default `origin` read-only (to avoid accidentally pushing to wrong repo)
+
+     ```
+      git remote set-url origin bogus --push
+      git remote -v
+      origin https://github.com/open-mpi/ompi.git (fetch)
+      origin bogus (push)
+      tjnalt https://github.com/open-mpi/ompi.git (fetch)
+      tjnalt https://github.com/open-mpi/ompi.git (push)
+     ```
+
+ - Delete local branches (that are no longer at remote `origin` repo)
+
+     ```
+      git remote prune origin
+     ```
+
+   Related from JSquyres:
+
+     ```
+      git fetch --all --prune
+       # Jeff made this into an alias 'fap' (Fetch-all-Prune) in ~/.gitconfig
+     ```
