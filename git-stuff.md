@@ -155,3 +155,17 @@ Git Related Stuff
       git fetch --all --prune
        # Jeff made this into an alias 'fap' (Fetch-all-Prune) in ~/.gitconfig
      ```
+
+ - Reword/rework commits (Squashing!)
+
+     ```
+       # Reword/Squash last 3 commits
+     git rebase -i HEAD~3
+     ```
+
+ - Set `master` tracking 
+
+     ```
+      git checkout master
+      git br --set-upstream-to origin
+     ```
