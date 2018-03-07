@@ -1,6 +1,12 @@
 Git Related Stuff
 -----------------
 
+ - Cache credentials (avoid username/password prompt) [stackoverflow](https://stackoverflow.com/questions/7726949/remove-local-branches-no-longer-on-remote)
+
+        git config credential.helper store
+        git pull
+        # Enter username/password (cached next time)
+
  - Update a forked repo (steps from https://gist.github.com/CristinaSolana/1885435)
       - 1. Clone your fork:
             
