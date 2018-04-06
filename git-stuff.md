@@ -23,6 +23,37 @@ Git Related Stuff
                 git pull upstream master
 
 
+ - Show differences between two branches
+
+    ```
+        # Color based summary (master vs. tjn-fy15-orbit branch)
+       git diff --stat --color master..tjn-fy15-orbit
+    ```
+
+    ```
+        # Concise 'svn status' style summary (master vs. tjn-fy15-orbit branch)
+       git diff --name-status  master..tjn-fy15-orbit
+    ```
+
+ - Restore previously deleted file  (e.g., SetupVagrant.md)
+
+      - 1.  Find the last revision that touched it
+
+                git rev-list --max-count=1 --all -- SetupVagrant.md
+                8dd9a1c5e962ad5cc5d952aacfcef35a69e3574b
+
+      - 2. To see contents of the file in previous-1 revision (just before last touch)
+
+                git show 8dd9a1c5e962ad5cc5d952aacfcef35a69e3574b~1:SetupVagrant.md
+
+      - 3. Checkout the last version where it occurred (then add/commit/push)
+
+                git checkout 8dd9a1c5e962ad5cc5d952aacfcef35a69e3574b~1 SetupVagrant.md
+
+
+
+
+
  - Selectively add changes (patch based add)
 
     ```
