@@ -209,6 +209,28 @@ Git Related Stuff
        # Jeff made this into an alias 'fap' (Fetch-all-Prune) in ~/.gitconfig
      ```
 
+ - Delete remote branches from the command-line (not have to use Web to remove branch)
+
+     ```
+       git push origin --delete mydev-foobar7
+     ```
+
+    Example...
+
+     ```
+         # -BEFORE-
+         # git br -a
+         # * master
+         #   remotes/origin/mydev-foobar7
+         #   remotes/origin/master
+       git push origin --delete mydev-foobar7
+         # -AFTER-
+         # git br -a
+         # * master
+         #   remotes/origin/master
+     ```
+ 
+
  - Reword/rework commits (Squashing!)
 
      ```
