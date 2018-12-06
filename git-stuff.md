@@ -1,6 +1,42 @@
 Git Related Stuff
 -----------------
 
+ - Syncing a fork with upstream (using Open MPI as example)
+    - NOTE: Assumes remotes are:
+        - "remotes/origin" is my fork
+        - "remotes/upstream" is original
+
+    - NOTE: For safety I **always** set the upstream push as bogus.
+     `git remote set-url upstream bogus --push` (Thanks JeffS!)
+
+    ```
+        $ cd ompi/
+        $ git remote
+        origin
+        upstream
+        $ git remote -v
+        origin	https://github.com/naughtont3/ompi.git (fetch)
+        origin	https://github.com/naughtont3/ompi.git (push)
+        upstream	https://github.com/open-mpi/ompi.git (fetch)
+        upstream	bogus (push)
+        $ git fetch upstream
+        $ git checkout master
+        $ git merge upstream/master
+        $ git push origin master
+
+        ###
+        # NOTE: To rename the branch
+        #   git push <REMOTE-NAME>  <LOCAL-BRANCH>:<REMOTE-BRANCH>
+        #   git push origin        foobar-localhacks:foobar
+        ###
+    ```
+
+
+    - Refs:
+        - https://help.github.com/articles/syncing-a-fork/
+        - https://help.github.com/articles/pushing-to-a-remote/
+
+
  - Cache credentials (avoid username/password prompt) [stackoverflow](https://stackoverflow.com/questions/7726949/remove-local-branches-no-longer-on-remote)
 
         git config credential.helper store
