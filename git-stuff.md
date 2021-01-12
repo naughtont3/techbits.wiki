@@ -267,10 +267,10 @@ Git Related Stuff
      ```
  
 
- - Reword/rework commits (Squashing!)
+ - Reword/rework commits (squashing!)
 
      ```
-       # Reword/Squash last 3 commits
+       # Reword/squash last 3 commits
      git rebase -i HEAD~3
      ```
 
