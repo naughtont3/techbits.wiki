@@ -280,3 +280,11 @@ Git Related Stuff
       git checkout master
       git br --set-upstream-to origin
      ```
+
+ - Show history for specific line(s)  [stackoverflow ref](https://stackoverflow.com/a/19757493)
+     - Requires Git >=1.8.4
+
+     ```  
+          # Show lines 110 to 110+2 of given file
+        git blame -L 110,+2:src/mca/rmaps/base/base.h
+     ```
