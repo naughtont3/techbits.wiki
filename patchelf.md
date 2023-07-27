@@ -91,4 +91,4 @@ References
 ----------
  - [StackOverflow Change Rpath Thread](https://stackoverflow.com/questions/13769141/can-i-change-rpath-in-an-already-compiled-binary)
  - [patchelf utility](https://github.com/NixOS/patchelf)
-
+ - [rpath-replace.sh](https://github.com/naughtont3/techbits/tree/master/src/bash/rpath-replace)
