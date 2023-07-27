@@ -52,11 +52,10 @@ Steps
     summit-login3:$ patchelf --remove-rpath \
            /sw/summit/ums/ompix/DEVELOP/gcc/13.1.1/install/openmpi-5.0.0rc12-20230608/lib/libmpi.so
 
-    summit-login3:$ patchelf --set-rpath \
-           /sw/summit/ums/ompix/DEVELOP/gcc/13.1.1/install/openmpi-5.0.0rc12-20230608/lib/libmpi.so \
-           /sw/summit/ums/ompix/DEVELOP/gcc/13.1.1/install/openmpi-5.0.0rc12-20230608/lib
+    summit-login3:$ patchelf  \
+           --set-rpath /sw/summit/ums/ompix/DEVELOP/gcc/13.1.1/install/openmpi-5.0.0rc12-20230608/lib \
+           /sw/summit/ums/ompix/DEVELOP/gcc/13.1.1/install/openmpi-5.0.0rc12-20230608/lib/libmpi.so
   ```
-
 
  - 5.  Then look at `rpath` info again and to confirm
 
@@ -68,10 +67,22 @@ Steps
     summit-login3:$
   ```
 
- - 6. NOTE: Ensure the needed UCX library is resolved at runtime via setting
+ - *Note* if no RPATH info, may need to add `--force-rpath` when doing the `--set-rpath` (example)
+
+  ```
+    summit-login3:$ patchelf  \
+           --force-rpath \
+           --set-rpath /sw/summit/ums/ompix/DEVELOP/gcc/13.1.1/install/openmpi-5.0.0rc12-20230608/lib \
+           /sw/summit/ums/ompix/DEVELOP/gcc/13.1.1/install/openmpi-5.0.0rc12-20230608/lib/libmpi.so
+  ```
+
+Notes
+-----
+
+ -  NOTE: Ensure the needed UCX library is resolved at runtime via setting
       the `LD_LIBRARY_PATH`.
 
- - 7. NOTE: Alternatively, you could use `patchelf` to change the `rpath`
+ - NOTE: Alternatively, you could use `patchelf` to change the `rpath`
       to a different UCX version if want to continue to resolve without
       reference to `LD_LIBRARY_PATH`.
 
